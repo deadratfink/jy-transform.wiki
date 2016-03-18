@@ -6,3 +6,5 @@ Currently, we are in a development mode, release is planned as soon as possible.
 $ sudo npm install "https://github.com/deadratfink/jy-transform.git#development" -g
 ```
 
+Be aware, you might expect some unknown bugs! If you experience any, please report them on issue page, thanx!
+
