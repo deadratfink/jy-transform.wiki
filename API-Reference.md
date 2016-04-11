@@ -47,12 +47,12 @@
        their transformations.</p>
 </dd>
 <dt><a href="#Validator">Validator</a></dt>
-<dd><p>This class validates JSON objects and identifier.
+<dd><p>This class validates JS identifier.
        <p>
        <strong>NOTE:</strong> this class is intended for internal use only!</p>
 </dd>
 <dt><a href="#Writer">Writer</a></dt>
-<dd><p>This class provides utility methods usable to write JSON/JS/YAML
+<dd><p>This class provides utility methods usable to write JS objects
        from memory to a JSON/JS/YAML destination
        (file, {object} or <a href="stream.Readable">stream.Readable</a>).</p>
 </dd>
@@ -231,55 +231,55 @@ The maximum file indention (8 SPACEs).
 **Access:** public  
 <a name="Constants+YAML_TO_JS"></a>
 ### constants.YAML_TO_JS : <code>string</code>
-The transformation direction YAML -> JS.
+The transformation direction YAML => JS.
 
 **Kind**: instance constant of <code>[Constants](#Constants)</code>  
 **Access:** public  
 <a name="Constants+YAML_TO_JSON"></a>
 ### constants.YAML_TO_JSON : <code>string</code>
-The transformation direction YAML -> JSON.
+The transformation direction YAML => JSON.
 
 **Kind**: instance constant of <code>[Constants](#Constants)</code>  
 **Access:** public  
 <a name="Constants+JS_TO_YAML"></a>
 ### constants.JS_TO_YAML : <code>string</code>
-The transformation direction JS -> YAML.
+The transformation direction JS => YAML.
 
 **Kind**: instance constant of <code>[Constants](#Constants)</code>  
 **Access:** public  
 <a name="Constants+JSON_TO_YAML"></a>
 ### constants.JSON_TO_YAML : <code>string</code>
-The transformation direction JSON -> YAML.
+The transformation direction JSON => YAML.
 
 **Kind**: instance constant of <code>[Constants](#Constants)</code>  
 **Access:** public  
 <a name="Constants+JSON_TO_JS"></a>
 ### constants.JSON_TO_JS : <code>string</code>
-The transformation direction JSON -> JS.
+The transformation direction JSON => JS.
 
 **Kind**: instance constant of <code>[Constants](#Constants)</code>  
 **Access:** public  
 <a name="Constants+JS_TO_JSON"></a>
 ### constants.JS_TO_JSON : <code>string</code>
-The transformation direction JS -> JSON.
+The transformation direction JS => JSON.
 
 **Kind**: instance constant of <code>[Constants](#Constants)</code>  
 **Access:** public  
 <a name="Constants+YAML_TO_YAML"></a>
 ### constants.YAML_TO_YAML : <code>string</code>
-The transformation direction YAML -> YAML.
+The transformation direction YAML => YAML.
 
 **Kind**: instance constant of <code>[Constants](#Constants)</code>  
 **Access:** public  
 <a name="Constants+JSON_TO_JSON"></a>
 ### constants.JSON_TO_JSON : <code>string</code>
-The transformation direction JSON -> JSON.
+The transformation direction JSON => JSON.
 
 **Kind**: instance constant of <code>[Constants](#Constants)</code>  
 **Access:** public  
 <a name="Constants+JS_TO_JS"></a>
 ### constants.JS_TO_JS : <code>string</code>
-The transformation direction JS -> JS.
+The transformation direction JS => JS.
 
 **Kind**: instance constant of <code>[Constants](#Constants)</code>  
 **Access:** public  
@@ -420,21 +420,21 @@ var middleware = require('./lib/middleware.js');
 ```
 <a name="Middleware+identityMiddleware"></a>
 ### middleware.identityMiddleware
-Middleware Promise which reflects the identity of passed JSON: `f(json) -> json`.
+Middleware Promise which reflects the identity of passed JSON: `f(object) -> object`.
 
 **Kind**: instance property of <code>[Middleware](#Middleware)</code>  
 **Access:** public  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| json | <code>object</code> | The data which is returned in Promise. |
+| object | <code>object</code> | The object which is returned in Promise. |
 
 **Example**  
 ```js
 var middleware = require('./lib/middleware.js');
 var identityMiddleware = middleware.identityMiddleware;
 transformer.transform(options, identityMiddleware)
-    .then(function(json) {
+    .then(function(object) {
         ...
     }):
 ```
@@ -445,26 +445,26 @@ If not set a new JSON 'identity' Promise is returned which simply passes
 a JSON object.
 
 **Kind**: instance method of <code>[Middleware](#Middleware)</code>  
-**Returns**: <code>Promise</code> - The given middleware Promise or a new JSON 'identity' middleware Promise.  
+**Returns**: <code>Promise</code> - - The given middleware Promise or a new JSON 'identity' middleware Promise.  
 **Throws**:
 
-- <code>TypeError</code> Will throw this error when the passed `middleware`
+- <code>TypeError</code> - Will throw this error when the passed `middleware`
         is not type of `Function`.
 
 **Access:** public  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| middleware | <code>function</code> | This middleware Promise can be used to intercept        the JSON object for altering he passed JSON, the function signature is:        ```        function(json)        ```        The Promise has to return the processed JSON! |
+| middleware | <code>function</code> | This middleware Promise can be used to intercept        the JSON object for altering he passed JSON, the function signature is:        ```        function(object)        ```        **NOTE:** the Promise has to return the processed JSON! |
 
 **Example**  
 ```js
 var middleware = require('./lib/middleware.js');
-var myMiddleware = function(json) {
+var myMiddleware = function(object) {
     ...
 };
 transformer.transform(options, middleware.ensureMiddleware(myMiddleware))
-    .then(function(json) {
+    .then(function(object) {
         ...
     }):
 ```
@@ -498,7 +498,7 @@ Constructs the `OptionsHandler` with an (optional) logger.
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| [logger] | <code>logger</code> &#124; <code>cli</code> &#124; <code>console</code> | <code>console</code> | Logger object. |
+| [logger] | <code>logger</code> &#124; <code>cli</code> &#124; <code>console</code> | <code>console</code> | Logger instance. |
 
 **Example**  
 ```js
@@ -766,7 +766,7 @@ Constructs the `Reader` with an (optional) logger.
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| [logger] | <code>logger</code> &#124; <code>cli</code> &#124; <code>console</code> | <code>console</code> | Logger object. |
+| [logger] | <code>logger</code> &#124; <code>cli</code> &#124; <code>console</code> | <code>console</code> | Logger instance. |
 
 **Example**  
 ```js
@@ -782,10 +782,10 @@ The validator.
 **Kind**: instance property of <code>[Reader](#Reader)</code>  
 <a name="Reader+readJs"></a>
 ### reader.readJs(options) ⇒ <code>Promise</code>
-Reads the data from a given _*.js_ or _*.json_ source.
+Reads the data from a given JS or JSON  source.
 
 **Kind**: instance method of <code>[Reader](#Reader)</code>  
-**Returns**: <code>Promise</code> - - Contains the read JSON object.  
+**Returns**: <code>Promise</code> - - Contains the read JS object.  
 **Access:** public  
 
 | Param | Type | Description |
@@ -801,19 +801,19 @@ var options = {
 };
 var reader = new Reader(logger);
 reader.readJs(options)
-    .then(function (json){
-        logger.info(JSON.stringify(json));
+    .then(function (obj){
+        logger.info(JSON.stringify(obj));
     })
     .catch(function (err) {
         logger.error(err.stack);
     });
 
 options = {
-    src: fs.createReadStream('./my.js')
+    src: fs.createReadStream('foo.js')
 };
 reader.readJs(options)
-    .then(function (json){
-        logger.info(JSON.stringify(json));
+    .then(function (obj){
+        logger.info(JSON.stringify(obj));
     })
     .catch(function (err) {
         logger.error(err.stack);
@@ -825,8 +825,8 @@ options = {
     }
 };
 reader.readJs(options)
-    .then(function (json){
-        logger.info(JSON.stringify(json));
+    .then(function (obj){
+        logger.info(JSON.stringify(obj));
     })
     .catch(function (err) {
         logger.error(err.stack);
@@ -834,13 +834,13 @@ reader.readJs(options)
 ```
 <a name="Reader+readYaml"></a>
 ### reader.readYaml(options) ⇒ <code>Promise</code>
-Loads a single YAML source containing document and turns a JS object.
+Loads a single YAML source containing document and returns a JS object.
 
 *NOTE:* This function does not understand multi-document sources, it throws
 exception on those.
 
 **Kind**: instance method of <code>[Reader](#Reader)</code>  
-**Returns**: <code>Promise</code> - - Contains the read JSON object.  
+**Returns**: <code>Promise</code> - - Contains the read JS object.  
 **Access:** public  
 
 | Param | Type | Description |
@@ -854,8 +854,8 @@ var logger = ...;
 
 var reader = new Reader(logger);
 reader.readYaml('foo.yaml')
-    .then(function (json){
-        logger.info(JSON.stringify(json));
+    .then(function (obj){
+        logger.info(JSON.stringify(obj));
     })
     .catch(function (err) {
         logger.error(err.stack);
@@ -865,8 +865,8 @@ options = {
     src: fs.createReadStream('foo.yml')
 };
 reader.readJs(options)
-    .then(function (json){
-        logger.info(JSON.stringify(json));
+    .then(function (obj){
+        logger.info(JSON.stringify(obj));
     })
     .catch(function (err) {
         logger.error(err.stack);
@@ -894,7 +894,7 @@ Constructs the `Transformer` with options and an (optional) logger.
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| [logger] | <code>logger</code> &#124; <code>cli</code> &#124; <code>console</code> | <code>console</code> | Logger object. |
+| [logger] | <code>logger</code> &#124; <code>cli</code> &#124; <code>console</code> | <code>console</code> | Logger instance. |
 
 **Example**  
 ```js
@@ -921,14 +921,14 @@ an (optional) middleware function.
 | Param | Type | Description |
 | --- | --- | --- |
 | options | <code>[Options](#Options)</code> | The configuration for a transformation. |
-| [middleware] | <code>function</code> | This middleware Promise can be used to intercept        the JSON object for altering the passed JSON, the function signature is:        ```        function(json)        ```        <p>        **NOTE:** the Promise has to return the processed JSON! |
+| [middleware] | <code>function</code> | This middleware Promise can be used to intercept        the JSON object for altering the passed JSON, the function signature is:        ```        function(json)        ```        **NOTE:** the Promise has to return the processed JSON! |
 
 **Example**  
 ```js
+var logger = ...;
 var Transformer = require('jy-transform');
 var transformer = new Transformer(logger);
 var Promise = require('bluebird');
-var logger = ...;
 var options = {...};
 var middleware = function (json) {
     json.myproperty = 'new value';
@@ -950,7 +950,7 @@ Ensures that basic middleware is set.
 **Kind**: inner property of <code>[Transformer](#Transformer)</code>  
 <a name="Validator"></a>
 ## Validator
-This class validates JSON objects and identifier.
+This class validates JS identifier.
        <p>
        **NOTE:** this class is intended for internal use only!
 
@@ -968,7 +968,7 @@ Constructs the `Validator` with an (optional) logger.
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| [logger] | <code>logger</code> &#124; <code>cli</code> &#124; <code>console</code> | <code>console</code> | Logger object. |
+| [logger] | <code>logger</code> &#124; <code>cli</code> &#124; <code>console</code> | <code>console</code> | Logger instance. |
 
 **Example**  
 ```js
@@ -1000,7 +1000,7 @@ logger.info('valid = ' + validator.validateIdentifier(identifier));
 ```
 <a name="Writer"></a>
 ## Writer
-This class provides utility methods usable to write JSON/JS/YAML
+This class provides utility methods usable to write JS objects
        from memory to a JSON/JS/YAML destination
        (file, {object} or [stream.Readable](stream.Readable)).
 
@@ -1009,9 +1009,9 @@ This class provides utility methods usable to write JSON/JS/YAML
 * [Writer](#Writer)
     * [new Writer([logger])](#new_Writer_new)
     * [.validator](#Writer+validator) : <code>[Validator](#Validator)</code>
-    * [.writeYaml(json, options)](#Writer+writeYaml) ⇒ <code>Promise</code>
-    * [.writeJson(json, options)](#Writer+writeJson) ⇒ <code>Promise</code>
-    * [.writeJs(json, options)](#Writer+writeJs) ⇒ <code>Promise</code>
+    * [.writeYaml(object, options)](#Writer+writeYaml) ⇒ <code>Promise</code>
+    * [.writeJson(object, options)](#Writer+writeJson) ⇒ <code>Promise</code>
+    * [.writeJs(object, options)](#Writer+writeJs) ⇒ <code>Promise</code>
 
 <a name="new_Writer_new"></a>
 ### new Writer([logger])
@@ -1021,7 +1021,7 @@ Constructs the `Writer` with an (optional) logger.
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| [logger] | <code>logger</code> &#124; <code>cli</code> &#124; <code>console</code> | <code>console</code> | Logger object. |
+| [logger] | <code>logger</code> &#124; <code>cli</code> &#124; <code>console</code> | <code>console</code> | Logger instance. |
 
 **Example**  
 ```js
@@ -1036,8 +1036,8 @@ The validator.
 
 **Kind**: instance property of <code>[Writer](#Writer)</code>  
 <a name="Writer+writeYaml"></a>
-### writer.writeYaml(json, options) ⇒ <code>Promise</code>
-Writes a JSON object to a YAML destination.
+### writer.writeYaml(object, options) ⇒ <code>Promise</code>
+Writes a JS object to a YAML destination.
 
 **Kind**: instance method of <code>[Writer](#Writer)</code>  
 **Returns**: <code>Promise</code> - - Containing the write success message to handle by caller (e.g. for logging).  
@@ -1055,7 +1055,7 @@ Writes a JSON object to a YAML destination.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| json | <code>object</code> | The JSON to write into YAML destination. |
+| object | <code>object</code> | The JS object to write into YAML destination. |
 | options | <code>[Options](#Options)</code> | The write destination and indention. |
 
 **Example**  
@@ -1064,13 +1064,13 @@ var Writer = require('jy-transform').Writer;
 var logger = ...;
 var writer = new Writer(logger);
 
-var json = {...},
+var obj = {...},
 var options = {
     dest: 'result.yml',
     indent: 2
 }
 
-writer.writeYaml(json, options)
+writer.writeYaml(obj, options)
     .then(function (msg){
         logger.info(msg);
     })
@@ -1083,7 +1083,7 @@ options = {
     indent: 4
 }
 
-writer.writeYaml(json, options)
+writer.writeYaml(obj, options)
     .then(function (msg){
         logger.info(msg);
     })
@@ -1092,8 +1092,8 @@ writer.writeYaml(json, options)
     });
 ```
 <a name="Writer+writeJson"></a>
-### writer.writeJson(json, options) ⇒ <code>Promise</code>
-Writes a JSON object to a JSON destination.
+### writer.writeJson(object, options) ⇒ <code>Promise</code>
+Writes a JS object to a JSON destination.
 
 **Kind**: instance method of <code>[Writer](#Writer)</code>  
 **Returns**: <code>Promise</code> - - Containing the write success message to handle by caller (e.g. for logging).  
@@ -1107,7 +1107,7 @@ Writes a JSON object to a JSON destination.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| json | <code>object</code> | The JSON to write into JSON destination. |
+| object | <code>object</code> | The JS object to write into JSON destination. |
 | options | <code>[Options](#Options)</code> | The write destination and indention. |
 
 **Example**  
@@ -1116,13 +1116,13 @@ var Writer = require('jy-transform').Writer;
 var logger = ...;
 var writer = new Writer(logger);
 
-var json = {...};
+var obj = {...};
 var options = {
     dest: 'result.json',
     indent: 2
 }
 
-writer.writeJson(json, options)
+writer.writeJson(obj, options)
     .then(function (msg){
         logger.info(msg);
     })
@@ -1135,7 +1135,7 @@ options = {
     indent: 4
 }
 
-writer.writeJson(json, options)
+writer.writeJson(obj, options)
     .then(function (msg){
         logger.info(msg);
     })
@@ -1148,7 +1148,7 @@ options = {
     indent: 4
 }
 
-writer.writeJson(json, options)
+writer.writeJson(obj, options)
     .then(function (msg){
         logger.info(msg);
     })
@@ -1157,8 +1157,8 @@ writer.writeJson(json, options)
     });
 ```
 <a name="Writer+writeJs"></a>
-### writer.writeJs(json, options) ⇒ <code>Promise</code>
-Writes a JSON object to a JS destination. The object is prefixed by `module.exports = `.
+### writer.writeJs(object, options) ⇒ <code>Promise</code>
+Writes a JS object to a JS destination. The object is prefixed by `module.exports = `.
 
 **Kind**: instance method of <code>[Writer](#Writer)</code>  
 **Returns**: <code>Promise</code> - - Containing the write success message to handle by caller (e.g. for logging).  
@@ -1172,7 +1172,7 @@ Writes a JSON object to a JS destination. The object is prefixed by `module.expo
 
 | Param | Type | Description |
 | --- | --- | --- |
-| json | <code>object</code> | The JSON to write into JS destination. |
+| object | <code>object</code> | The JSON to write into JS destination. |
 | options | <code>[Options](#Options)</code> | The write destination and indention. |
 
 **Example**  
@@ -1181,13 +1181,13 @@ var Writer = require('jy-transform').Writer;
 var logger = ...;
 var writer = new Writer(logger);
 
-var json = {...};
+var obj = {...};
 var options = {
     dest: 'result.js',
     indent: 2
 }
 
-writer.writeJs(json, options)
+writer.writeJs(obj, options)
     .then(function (msg){
         logger.info(msg);
     })
@@ -1200,7 +1200,7 @@ options = {
     indent: 4
 }
 
-writer.writeJs(json, options)
+writer.writeJs(obj, options)
     .then(function (msg){
         logger.info(msg);
     })
@@ -1213,7 +1213,7 @@ options = {
     indent: 2
 }
 
-writer.writeJs(json, options)
+writer.writeJs(obj, options)
     .then(function (msg){
         logger.info(msg);
     })
