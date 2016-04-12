@@ -2,13 +2,10 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 ### TOC
 
-- [Changelog](#changelog)
-    - [v1.0.2](#v102)
-    - [v1.0.1](#v101)
+- [v1.0.2](#v102)
+- [v1.0.1](#v101)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
-# Changelog
 
 ### v1.0.2
 
