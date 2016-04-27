@@ -2,10 +2,36 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 ### TOC
 
+- [v2.0.0](#v200)
+- [v1.1.0](#v110)
 - [v1.0.2](#v102)
 - [v1.0.1](#v101)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+### v2.0.0
+
+- [[#32](https://github.com/deadratfink/jy-transform/issues/32)] Introduce input and output on CLI as ARGS instead of OPTIONS (non-backwards compatible change!)
+ - Write
+	```
+	$ jyt foo.js bar.yaml
+	```
+   instead of
+	```
+	$ jyt -s foo.js -d bar.yaml
+	```
+- [[#31](https://github.com/deadratfink/jy-transform/issues/31)] Fix: given `Object` source results in 'yaml' for origin
+- [[#26](https://github.com/deadratfink/jy-transform/issues/26)] Write to Buffer
+- [[#25](https://github.com/deadratfink/jy-transform/issues/25)] Read from Buffer
+
+### v1.1.0
+
+- [[#26](https://github.com/deadratfink/jy-transform/issues/26)] API level `dest`: support for writing to _single_ (i.e. non-streamed) `Buffer` 
+ - Requires `options.target` property set
+ - Writes UTF-8 to Buffer
+- [[#25](https://github.com/deadratfink/jy-transform/issues/25)] API level `src`: support for reading from _single_ (i.e. non-streamed) `Buffer`
+ - Requires `options.origin` property set
+ - Expects UTF-8 data in Buffer
 
 ### v1.0.2
 
