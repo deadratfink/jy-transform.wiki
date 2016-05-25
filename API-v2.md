@@ -40,7 +40,7 @@
 </dd>
 <dt><a href="#Reader">Reader</a></dt>
 <dd><p>This class provides utility methods usable to read YAML, JSON or JS
-       from a source (file, {object}, <a href="Buffer">Buffer</a> or <a href="stream.Readable">stream.Readable</a>) to JS memory objects.</p>
+       from a source (file, object, <a href="Buffer">Buffer</a> or <a href="stream.Readable">stream.Readable</a>) to JS memory objects.</p>
 </dd>
 <dt><a href="#Transformer">Transformer</a></dt>
 <dd><p>This class provides all methods usable to handle YAML, JSON and JS and
@@ -54,7 +54,7 @@
 <dt><a href="#Writer">Writer</a></dt>
 <dd><p>This class provides utility methods usable to write JS objects
        from memory to a JSON/JS/YAML destination
-       (file, {object} or <a href="stream.Readable">stream.Readable</a>).</p>
+       (file, object or <a href="stream.Readable">stream.Readable</a>).</p>
 </dd>
 </dl>
 
@@ -73,14 +73,6 @@ Class which defines all constants usable in or with this module.
 
 * [Constants](#Constants)
     * [new Constants()](#new_Constants_new)
-    * [.DEFAULT_ORIGIN](#Constants+DEFAULT_ORIGIN) : <code>string</code>
-    * [.DEFAULT_TARGET](#Constants+DEFAULT_TARGET) : <code>string</code>
-    * [.DEFAULT_FORCE_FILE_OVERWRITE](#Constants+DEFAULT_FORCE_FILE_OVERWRITE) : <code>boolean</code>
-    * [.ORIGIN_DESCRIPTION](#Constants+ORIGIN_DESCRIPTION) : <code>string</code>
-    * [.TARGET_DESCRIPTION](#Constants+TARGET_DESCRIPTION) : <code>string</code>
-    * [.DEST_DESCRIPTION](#Constants+DEST_DESCRIPTION) : <code>string</code>
-    * [.DEFAULT_JS_IMPORTS_IDENTIFIER](#Constants+DEFAULT_JS_IMPORTS_IDENTIFIER) : <code>string</code>
-    * [.DEFAULT_JS_EXPORTS_IDENTIFIER](#Constants+DEFAULT_JS_EXPORTS_IDENTIFIER) : <code>string</code>
     * [.DEFAULT_OPTIONS](#Constants+DEFAULT_OPTIONS) : <code>object</code>
     * [.UTF8](#Constants+UTF8) : <code>string</code>
     * [.YAML](#Constants+YAML) : <code>string</code>
@@ -90,6 +82,14 @@ Class which defines all constants usable in or with this module.
     * [.DEFAULT_INDENT](#Constants+DEFAULT_INDENT) : <code>number</code>
     * [.MIN_INDENT](#Constants+MIN_INDENT) : <code>number</code>
     * [.MAX_INDENT](#Constants+MAX_INDENT) : <code>number</code>
+    * [.DEFAULT_ORIGIN](#Constants+DEFAULT_ORIGIN) : <code>string</code>
+    * [.DEFAULT_TARGET](#Constants+DEFAULT_TARGET) : <code>string</code>
+    * [.DEFAULT_FORCE_FILE_OVERWRITE](#Constants+DEFAULT_FORCE_FILE_OVERWRITE) : <code>boolean</code>
+    * [.ORIGIN_DESCRIPTION](#Constants+ORIGIN_DESCRIPTION) : <code>string</code>
+    * [.TARGET_DESCRIPTION](#Constants+TARGET_DESCRIPTION) : <code>string</code>
+    * [.DEST_DESCRIPTION](#Constants+DEST_DESCRIPTION) : <code>string</code>
+    * [.DEFAULT_JS_IMPORTS_IDENTIFIER](#Constants+DEFAULT_JS_IMPORTS_IDENTIFIER) : <code>string</code>
+    * [.DEFAULT_JS_EXPORTS_IDENTIFIER](#Constants+DEFAULT_JS_EXPORTS_IDENTIFIER) : <code>string</code>
     * [.YAML_TO_JS](#Constants+YAML_TO_JS) : <code>string</code>
     * [.YAML_TO_JSON](#Constants+YAML_TO_JSON) : <code>string</code>
     * [.JS_TO_YAML](#Constants+JS_TO_YAML) : <code>string</code>
@@ -106,58 +106,6 @@ Class which defines all constants usable in or with this module.
 Constructs the constants.
 
 **Returns**: <code>[Constants](#Constants)</code> - - The instance.  
-<a name="Constants+DEFAULT_ORIGIN"></a>
-### constants.DEFAULT_ORIGIN : <code>string</code>
-The default `origin` value: 'yaml'.
-
-**Kind**: instance property of <code>[Constants](#Constants)</code>  
-**Access:** public  
-<a name="Constants+DEFAULT_TARGET"></a>
-### constants.DEFAULT_TARGET : <code>string</code>
-The default `origin` value: 'js'.
-
-**Kind**: instance property of <code>[Constants](#Constants)</code>  
-**Access:** public  
-<a name="Constants+DEFAULT_FORCE_FILE_OVERWRITE"></a>
-### constants.DEFAULT_FORCE_FILE_OVERWRITE : <code>boolean</code>
-Whether to overwrite existing file or object on output.
-
-**Kind**: instance property of <code>[Constants](#Constants)</code>  
-**Access:** public  
-<a name="Constants+ORIGIN_DESCRIPTION"></a>
-### constants.ORIGIN_DESCRIPTION : <code>string</code>
-The `origin` description value.
-
-**Kind**: instance property of <code>[Constants](#Constants)</code>  
-**Access:** public  
-<a name="Constants+TARGET_DESCRIPTION"></a>
-### constants.TARGET_DESCRIPTION : <code>string</code>
-The `target` description value.
-
-**Kind**: instance property of <code>[Constants](#Constants)</code>  
-**Access:** public  
-<a name="Constants+DEST_DESCRIPTION"></a>
-### constants.DEST_DESCRIPTION : <code>string</code>
-The `dest` description value.
-
-**Kind**: instance property of <code>[Constants](#Constants)</code>  
-**Access:** public  
-<a name="Constants+DEFAULT_JS_IMPORTS_IDENTIFIER"></a>
-### constants.DEFAULT_JS_IMPORTS_IDENTIFIER : <code>string</code>
-The `src` exports identifier value to read.
-
-**Kind**: instance property of <code>[Constants](#Constants)</code>  
-**Access:** public  
-**Example**  
-```js
-module.exports.foo = {...}; // here 'foo' is the identifier for an object to read from the source!
-```
-<a name="Constants+DEFAULT_JS_EXPORTS_IDENTIFIER"></a>
-### constants.DEFAULT_JS_EXPORTS_IDENTIFIER : <code>string</code>
-The `dest` exports identifier value to write.
-
-**Kind**: instance property of <code>[Constants](#Constants)</code>  
-**Access:** public  
 <a name="Constants+DEFAULT_OPTIONS"></a>
 ### constants.DEFAULT_OPTIONS : <code>object</code>
 The default options.
@@ -226,6 +174,58 @@ The minimum file indention (0 SPACE).
 <a name="Constants+MAX_INDENT"></a>
 ### constants.MAX_INDENT : <code>number</code>
 The maximum file indention (8 SPACEs).
+
+**Kind**: instance constant of <code>[Constants](#Constants)</code>  
+**Access:** public  
+<a name="Constants+DEFAULT_ORIGIN"></a>
+### constants.DEFAULT_ORIGIN : <code>string</code>
+The default `origin` value: 'yaml'.
+
+**Kind**: instance constant of <code>[Constants](#Constants)</code>  
+**Access:** public  
+<a name="Constants+DEFAULT_TARGET"></a>
+### constants.DEFAULT_TARGET : <code>string</code>
+The default `origin` value: 'js'.
+
+**Kind**: instance constant of <code>[Constants](#Constants)</code>  
+**Access:** public  
+<a name="Constants+DEFAULT_FORCE_FILE_OVERWRITE"></a>
+### constants.DEFAULT_FORCE_FILE_OVERWRITE : <code>boolean</code>
+Whether to overwrite existing file or object on output.
+
+**Kind**: instance constant of <code>[Constants](#Constants)</code>  
+**Access:** public  
+<a name="Constants+ORIGIN_DESCRIPTION"></a>
+### constants.ORIGIN_DESCRIPTION : <code>string</code>
+The `origin` description value.
+
+**Kind**: instance constant of <code>[Constants](#Constants)</code>  
+**Access:** public  
+<a name="Constants+TARGET_DESCRIPTION"></a>
+### constants.TARGET_DESCRIPTION : <code>string</code>
+The `target` description value.
+
+**Kind**: instance constant of <code>[Constants](#Constants)</code>  
+**Access:** public  
+<a name="Constants+DEST_DESCRIPTION"></a>
+### constants.DEST_DESCRIPTION : <code>string</code>
+The `dest` description value.
+
+**Kind**: instance constant of <code>[Constants](#Constants)</code>  
+**Access:** public  
+<a name="Constants+DEFAULT_JS_IMPORTS_IDENTIFIER"></a>
+### constants.DEFAULT_JS_IMPORTS_IDENTIFIER : <code>string</code>
+The `src` exports identifier value to read.
+
+**Kind**: instance constant of <code>[Constants](#Constants)</code>  
+**Access:** public  
+**Example**  
+```js
+module.exports.foo = {...}; // here 'foo' is the identifier for an object to read from the source!
+```
+<a name="Constants+DEFAULT_JS_EXPORTS_IDENTIFIER"></a>
+### constants.DEFAULT_JS_EXPORTS_IDENTIFIER : <code>string</code>
+The `dest` exports identifier value to write.
 
 **Kind**: instance constant of <code>[Constants](#Constants)</code>  
 **Access:** public  
@@ -300,8 +300,9 @@ Class which defines a `logger` wrapper usable in this module.
 
 * [LogWrapper](#LogWrapper)
     * [new LogWrapper([logger])](#new_LogWrapper_new)
-    * [.debug(msg)](#LogWrapper+debug)
     * [.info(msg)](#LogWrapper+info)
+    * [.debug(msg)](#LogWrapper+debug)
+    * [.trace(msg)](#LogWrapper+trace)
     * [.error(msg)](#LogWrapper+error)
     * [.verboseOptions(options)](#LogWrapper+verboseOptions) ⇒
 
@@ -320,24 +321,6 @@ Constructs the `LogWrapper`.
 var logger = ...;
 var logWrapper = new LogWrapper(logger);
 ```
-<a name="LogWrapper+debug"></a>
-### logWrapper.debug(msg)
-Log the options with DEBUG level (logger supports it, else with INFO).
-
-**Kind**: instance method of <code>[LogWrapper](#LogWrapper)</code>  
-**Access:** public  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| msg | <code>string</code> | The message to log. |
-
-**Example**  
-```js
-var logger = ...;
-var logWrapper = new LogWrapper(logger);
-var msg = '...';
-logWrapper.debug(msg);
-```
 <a name="LogWrapper+info"></a>
 ### logWrapper.info(msg)
 Log the options with INFO level.
@@ -355,6 +338,43 @@ var logger = ...;
 var logWrapper = new LogWrapper(logger);
 var msg = '...';
 logWrapper.info(msg);
+```
+<a name="LogWrapper+debug"></a>
+### logWrapper.debug(msg)
+Log the options with DEBUG level (if logger supports it, else with INFO).
+
+**Kind**: instance method of <code>[LogWrapper](#LogWrapper)</code>  
+**Access:** public  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| msg | <code>string</code> | The message to log. |
+
+**Example**  
+```js
+var logger = ...;
+var logWrapper = new LogWrapper(logger);
+var msg = '...';
+logWrapper.debug(msg);
+```
+<a name="LogWrapper+trace"></a>
+### logWrapper.trace(msg)
+Log the options with TRACE level (if logger supports it, else with DEBUG).
+
+**Kind**: instance method of <code>[LogWrapper](#LogWrapper)</code>  
+**Access:** public  
+**See**: [#debug](#debug)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| msg | <code>string</code> | The message to log. |
+
+**Example**  
+```js
+var logger = ...;
+var logWrapper = new LogWrapper(logger);
+var msg = '...';
+logWrapper.trace(msg);
 ```
 <a name="LogWrapper+error"></a>
 ### logWrapper.error(msg)
@@ -502,7 +522,7 @@ Constructs the `OptionsHandler` with an (optional) logger.
 
 **Example**  
 ```js
-var OptionsHandler = require('./options-handler.js');
+var OptionsHandler = require('./options-handler');
 var logger = ...;
 
 var optionsHandler = new OptionsHandler(logger);
@@ -748,7 +768,7 @@ optionsHandler.validateTransformation(options)
 <a name="Reader"></a>
 ## Reader
 This class provides utility methods usable to read YAML, JSON or JS
-       from a source (file, {object}, [Buffer](Buffer) or [stream.Readable](stream.Readable)) to JS memory objects.
+       from a source (file, object, [Buffer](Buffer) or [stream.Readable](stream.Readable)) to JS memory objects.
 
 **Kind**: global class  
 
@@ -782,7 +802,7 @@ The validator.
 **Kind**: instance property of <code>[Reader](#Reader)</code>  
 <a name="Reader+readJs"></a>
 ### reader.readJs(options) ⇒ <code>Promise</code>
-Reads the data from a given JS or JSON  source.
+Reads the data from a given JS or JSON source.
 
 **Kind**: instance method of <code>[Reader](#Reader)</code>  
 **Returns**: <code>Promise</code> - - Contains the read JS object.  
@@ -796,10 +816,14 @@ Reads the data from a given JS or JSON  source.
 ```js
 var Reader = require('jy-transform').Reader;
 var logger = ...;
+var reader = new Reader(logger);
+
+// --- from file path
+
 var options = {
    src: 'foo.js'
 };
-var reader = new Reader(logger);
+
 reader.readJs(options)
     .then(function (obj){
         logger.info(JSON.stringify(obj));
@@ -808,9 +832,13 @@ reader.readJs(options)
         logger.error(err.stack);
     });
 
+
+// --- from Readable
+
 options = {
     src: fs.createReadStream('foo.js')
 };
+
 reader.readJs(options)
     .then(function (obj){
         logger.info(JSON.stringify(obj));
@@ -818,12 +846,16 @@ reader.readJs(options)
     .catch(function (err) {
         logger.error(err.stack);
     });
+
+
+// --- from object
 
 options = {
     src: {
         foo: 'bar'
     }
 };
+
 reader.readJs(options)
     .then(function (obj){
         logger.info(JSON.stringify(obj));
@@ -851,9 +883,15 @@ exception on those.
 ```js
 var Reader = require('jy-transform').Reader;
 var logger = ...;
-
 var reader = new Reader(logger);
-reader.readYaml('foo.yaml')
+
+// --- from file path
+
+options = {
+    src: 'foo.yml'
+};
+
+reader.readYaml(options)
     .then(function (obj){
         logger.info(JSON.stringify(obj));
     })
@@ -861,9 +899,13 @@ reader.readYaml('foo.yaml')
         logger.error(err.stack);
     });
 
+
+// --- from Readable
+
 options = {
     src: fs.createReadStream('foo.yml')
 };
+
 reader.readJs(options)
     .then(function (obj){
         logger.info(JSON.stringify(obj));
@@ -1002,7 +1044,7 @@ logger.info('valid = ' + validator.validateIdentifier(identifier));
 ## Writer
 This class provides utility methods usable to write JS objects
        from memory to a JSON/JS/YAML destination
-       (file, {object} or [stream.Readable](stream.Readable)).
+       (file, object or [stream.Readable](stream.Readable)).
 
 **Kind**: global class  
 
@@ -1064,6 +1106,8 @@ var Writer = require('jy-transform').Writer;
 var logger = ...;
 var writer = new Writer(logger);
 
+// ---- write obj to file
+
 var obj = {...},
 var options = {
     dest: 'result.yml',
@@ -1078,6 +1122,9 @@ writer.writeYaml(obj, options)
         logger.error(err.stack);
     });
 
+
+// ---- write obj to Writable
+
 options = {
     dest: fs.createWriteStream('result.yml'),
     indent: 4
@@ -1090,6 +1137,8 @@ writer.writeYaml(obj, options)
     .catch(function (err) {
         logger.error(err.stack);
     });
+
+// ---- write obj to Buffer
 
 options = {
     dest: new Buffer(),
@@ -1129,6 +1178,8 @@ var Writer = require('jy-transform').Writer;
 var logger = ...;
 var writer = new Writer(logger);
 
+// ---- write obj to file
+
 var obj = {...};
 var options = {
     dest: 'result.json',
@@ -1143,6 +1194,9 @@ writer.writeJson(obj, options)
         logger.error(err.stack);
     });
 
+
+// ---- write obj to Writable
+
 options = {
     dest: fs.createWriteStream('result.json'),
     indent: 4
@@ -1156,6 +1210,8 @@ writer.writeJson(obj, options)
         logger.error(err.stack);
     });
 
+// ---- write obj to object
+
 options = {
     dest: {},
     indent: 4
@@ -1168,6 +1224,8 @@ writer.writeJson(obj, options)
     .catch(function (err) {
         logger.error(err.stack);
     });
+
+// ---- write obj to Buffer
 
 options = {
     dest: new Buffer(),
@@ -1207,6 +1265,8 @@ var Writer = require('jy-transform').Writer;
 var logger = ...;
 var writer = new Writer(logger);
 
+// ---- write obj to file
+
 var obj = {...};
 var options = {
     dest: 'result.js',
@@ -1221,6 +1281,9 @@ writer.writeJs(obj, options)
         logger.error(err.stack);
     });
 
+
+// ---- write obj to Writable
+
 options = {
     dest: fs.createWriteStream('result.json'),
     indent: 4
@@ -1234,6 +1297,9 @@ writer.writeJs(obj, options)
         logger.error(err.stack);
     });
 
+
+// ---- write obj to object
+
 options = {
     dest: {},
     indent: 2
@@ -1246,6 +1312,9 @@ writer.writeJs(obj, options)
     .catch(function (err) {
         logger.error(err.stack);
     });
+
+
+// ---- write obj to Buffer
 
 options = {
     dest: new Buffer(),
@@ -1269,8 +1338,8 @@ writer.writeJs(obj, options)
 | --- | --- | --- | --- |
 | origin | <code>string</code> | <code>&quot;yaml&quot;</code> | The origin type. |
 | target | <code>string</code> | <code>&quot;js&quot;</code> | The target type. |
-| src | <code>string</code> &#124; <code>Readable</code> &#124; <code>object</code> |  | The source. |
-| dest | <code>string</code> &#124; <code>Writable</code> &#124; <code>object</code> |  | The destination. |
+| src | <code>string</code> &#124; <code>Readable</code> &#124; <code>object</code> &#124; <code>Buffer</code> |  | The source (`string` type is treated as a file path). |
+| dest | <code>string</code> &#124; <code>Writable</code> &#124; <code>object</code> &#124; <code>Buffer</code> |  | The destination (`string` type is treated as a file path). |
 | indent | <code>number</code> | <code>4</code> | The indention in files. |
 | imports | <code>string</code> |  | The exports name for reading from JS source file or objects only. |
 | exports | <code>string</code> |  | The exports name for usage in JS destination files only. |

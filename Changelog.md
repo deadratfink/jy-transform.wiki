@@ -3,7 +3,7 @@
 # TOC
 
 - [Changelog](#changelog)
-    - [v2.0.0](#v200)
+    - [v2.0.0 (NOT RELEASED YET!!!)](#v200-not-released-yet)
     - [v1.0.2](#v102)
     - [v1.0.1](#v101)
 
@@ -11,8 +11,10 @@
 
 # Changelog
 
-### v2.0.0
+### v2.0.0 (NOT RELEASED YET!!!)
 
+
+- [[#33](https://github.com/deadratfink/jy-transform/issues/33)] Enhance `LogWrapper` with `TRACE` level (API)
 - [[#32](https://github.com/deadratfink/jy-transform/issues/32)] Introduce input and output on CLI as ARGS instead of OPTIONS (non-backwards compatible change for CLI usage!)
  - E.g. type `$ jyt foo.js bar.yaml` instead of `$ jyt -s foo.js -d bar.yaml`
 - [[#31](https://github.com/deadratfink/jy-transform/issues/31)] Fix: given `Object` source results in 'yaml' for origin (API)
