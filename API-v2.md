@@ -1337,7 +1337,6 @@ writer.writeJs(obj, options)
     });
 
 
-<<<<<<< HEAD
 // ---- write obj to object
 
 options = {
@@ -1345,8 +1344,6 @@ options = {
     indent: 2
 }
 
-=======
->>>>>>> development
 writer.writeJs(obj, options)
     .then(function (msg){
         logger.info(msg);
