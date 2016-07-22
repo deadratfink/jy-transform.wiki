@@ -3,7 +3,7 @@
 # TOC
 
 - [Changelog](#changelog)
-    - [v2.0.0 (NOT RELEASED YET!!!)](#v200-not-released-yet)
+    - [v2.0.0](#v200)
     - [v1.0.2](#v102)
     - [v1.0.1](#v101)
 
@@ -11,19 +11,14 @@
 
 # Changelog
 
-### v2.0.0 (NOT RELEASED YET!!!)
+### v2.0.0
 
 
 - [[#33](https://github.com/deadratfink/jy-transform/issues/33)] Enhance `LogWrapper` with `TRACE` level (API)
-- [[#32](https://github.com/deadratfink/jy-transform/issues/32)] Introduce input and output on CLI as ARGS instead of OPTIONS (non-backwards compatible change for CLI usage!)
- - E.g. type `$ jyt foo.js bar.yaml` instead of `$ jyt -s foo.js -d bar.yaml`
-- [[#31](https://github.com/deadratfink/jy-transform/issues/31)] Fix: given `Object` source results in 'yaml' for origin (API)
-- [[#26](https://github.com/deadratfink/jy-transform/issues/26)] API level `dest`: support for writing serialized JSON and YAML to _single_ (i.e. non-streamed) `Buffer` 
- - Requires `options.target` property set
- - Writes UTF-8 to Buffer
-- [[#25](https://github.com/deadratfink/jy-transform/issues/25)] API level `src`: support for reading serialized JSON and YAML from _single_ (i.e. non-streamed) `Buffer`
- - Requires `options.origin` property set
- - Expects UTF-8 data in Buffer
+- [[#32](https://github.com/deadratfink/jy-transform/issues/32)] Introduce input and output on CLI as ARGS instead of OPTIONS (non-backwards compatible change for CLI usage, _no_ impact on API level!)
+ - e.g. on CLI type in `$ jyt foo.js bar.yaml` instead of `$ jyt -s foo.js -d bar.yaml`
+- [[#31](https://github.com/deadratfink/jy-transform/issues/31)] Bugfix: given `Object` source results in 'yaml' for origin (API)
+- [Cleanup] Update dependencies
 
 ### v1.0.2
 
