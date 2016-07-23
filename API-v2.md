@@ -463,7 +463,7 @@ Class which defines middleware Promises usable in or with this module.
 
 * [Middleware](#Middleware)
     * [new Middleware()](#new_Middleware_new)
-    * [.identityMiddleware](#Middleware+identityMiddleware)
+    * [.identityMiddleware](#Middleware+identityMiddleware) ⇒ <code>Promise.&lt;object&gt;</code>
     * [.ensureMiddleware(middleware)](#Middleware+ensureMiddleware) ⇒ <code>Promise</code>
 
 <a name="new_Middleware_new"></a>
@@ -478,10 +478,11 @@ var middleware = require('./lib/middleware.js');
 ```
 <a name="Middleware+identityMiddleware"></a>
 
-### middleware.identityMiddleware
-Middleware Promise which reflects the identity of passed JSON: `f(object) -> object`.
+### middleware.identityMiddleware ⇒ <code>Promise.&lt;object&gt;</code>
+Middleware Promise which reflects the identity of passed JSON: `f(object) → object`.
 
 **Kind**: instance property of <code>[Middleware](#Middleware)</code>  
+**Returns**: <code>Promise.&lt;object&gt;</code> - - A Promise resolving the passed `json` object.  
 **Access:** public  
 
 | Param | Type | Description |
@@ -521,11 +522,11 @@ a JSON object.
 ```js
 var middleware = require('./lib/middleware.js');
 var myMiddleware = function(object) {
-    ...
+    //...
 };
 transformer.transform(options, middleware.ensureMiddleware(myMiddleware))
     .then(function(object) {
-        ...
+        //...
     }):
 ```
 <a name="OptionsHandler"></a>
