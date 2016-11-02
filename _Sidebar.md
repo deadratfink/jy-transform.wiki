@@ -1,1 +1,3 @@
-test sidebar
+- Testme
+  - [Test](Test)
+  - [Test2](Test2)
