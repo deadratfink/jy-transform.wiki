@@ -1,6 +1,6 @@
-- [Home](Home.md)
+- [Home](https://github.com/deadratfink/jy-transform/wiki)
 - API Reference
-  - [v1](API-v1.md)
+  - [v1](https://github.com/deadratfink/jy-transform/wiki/API-v1.md)
   - [v2](API-v2.md)
 - [Changelog](Changelog.md)
 - [Contributing](Contributing.md)
