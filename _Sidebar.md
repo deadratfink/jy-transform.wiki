@@ -1,6 +1,6 @@
 - [Home](.)
 - API Reference
   - [v1](API-v1)
-  - [v2](API-v2.md)
+  - [v2](API-v2)
 - [Changelog](Changelog)
 - [Contributing](Contributing)
