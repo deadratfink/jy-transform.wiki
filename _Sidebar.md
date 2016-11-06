@@ -1,6 +1,6 @@
-- [Home](./Home.md)
+- [Home](Home.md)
 - API Reference
-  - [v1](./API-v1.md)
-  - [v2](./API-v2.md)
-- [Changelog](./Changelog.md)
-- [Contributing](./Contributing.md)
+  - [v1](API-v1.md)
+  - [v2](API-v2.md)
+- [Changelog](Changelog.md)
+- [Contributing](Contributing.md)
